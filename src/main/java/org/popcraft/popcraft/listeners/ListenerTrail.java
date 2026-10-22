@@ -1,5 +1,6 @@
 package org.popcraft.popcraft.listeners;
 
+import org.bukkit.Color;
 import org.bukkit.Effect;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -13,6 +14,7 @@ import org.popcraft.popcraft.data.Trail;
 
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class ListenerTrail extends PopCraftListener {
 
@@ -29,10 +31,11 @@ public class ListenerTrail extends PopCraftListener {
                             player.getLocation().add(trail.getShiftX(), trail.getShiftY(), trail.getShiftZ()),
                             (Effect) trail.getTrail(), trail.getExtra());
             } else if (trail.getType() == Trail.Type.PARTICLE) {
-                player.getWorld().spawnParticle((Particle) trail.getTrail(),
+                Particle particle = (Particle) trail.getTrail();
+                player.getWorld().spawnParticle(particle,
                         player.getLocation().add(trail.getShiftX(), trail.getShiftY(), trail.getShiftZ()),
                         trail.getCount(), trail.getOffsetX(), trail.getOffsetY(), trail.getOffsetZ(), trail.getExtra(),
-                        null);
+                        (particle.getDataType() == Color.class) ? Color.fromRGB(ThreadLocalRandom.current().nextInt(0x1000000)) : null);
             } else if (trail.getType() == Trail.Type.BLOCK) {
                 player.getWorld().spawnParticle((Particle) trail.getTrail(),
                         player.getLocation().add(trail.getShiftX(), trail.getShiftY(), trail.getShiftZ()),

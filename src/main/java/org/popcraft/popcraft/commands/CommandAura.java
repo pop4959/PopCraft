@@ -35,7 +35,7 @@ public class CommandAura extends PopCraftCommand {
                 10, 1, 0, 0, 0, 0, 0, 0));
         presetAuraTypeNames.addAll(types.keySet());
         for (Material m : Material.values()) {
-            if (m.isBlock()) {
+            if (m.isBlock() && m.isItem() && !m.isAir()) {
                 types.put(m.toString().toLowerCase(), new Trail(Particle.ITEM, m.createBlockData(),
                         Trail.Type.ITEM, Trail.Style.NORMAL, 5, 1, 0, 0, 0, 0, 0, 0));
             }
